@@ -1,0 +1,14 @@
+version: "3.8"
+services:
+  batfish:
+    image: batfish/batfish:latest
+    container_name: batfish
+    ports:
+      - "9996:9996"
+      - "9997:9997"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9996/v2/networks"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
