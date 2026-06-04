@@ -7,8 +7,7 @@ Model Context Protocol (MCP) server that exposes [Batfish](https://www.batfish.o
 Analyze router, switch, and firewall configurations offline — find security vulnerabilities, misconfigurations, and compliance violations through natural language.
 
 ```
-Claude Code ──stdio──> batfish_mcp_server.py ──pybatfish──> Batfish Java (Docker)
-                                                              localhost:9996
+Claude Code ──stdio──> batfish_mcp_server.py ──pybatfish──> Batfish Java (Docker)localhost:9996
 ```
 
 ## Quick Start
@@ -16,9 +15,7 @@ Claude Code ──stdio──> batfish_mcp_server.py ──pybatfish──> Batf
 ### 1. Start Batfish backend
 
 ```bash
-docker run -d --name batfish --restart unless-stopped \
-  -p 9996:9996 -p 9997:9997 \
-  batfish/batfish:latest
+docker run -d --name batfish --restart unless-stopped \-p 9996:9996 -p 9997:9997 \batfish/batfish:latest
 ```
 
 ### 2. Install dependencies
@@ -30,7 +27,7 @@ pip install -r requirements.txt
 ### 3. Add to Claude Code
 
 ```bash
-claude mcp add -s user batfish -- python /path/to/batfish-mcp-server/batfish_mcp_server.py
+claude mcp add -s user batfish -- python /path/to/batfish-mcpserver/batfish_mcp_server.py
 ```
 
 ## Tools (22 total)
@@ -65,4 +62,4 @@ Claude Code (via Batfish MCP):
 
 ## License
 
-MIT
+This project is licensed under the MIT License - see the LICENSE file for details.
