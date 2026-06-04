@@ -38,6 +38,32 @@ pip install -r requirements.txt
 claude mcp add -s user batfish -- python /你的项目路径/batfish-mcpserver/batfish_mcp_server.py
 ```
 
+## 兼容的AI助手
+
+ 本 MCP 服务器支持任何实现了 Model Context Protocol 的客户端，包括：
+
+- **Claude Code**（主要测试目标）
+- **OpenAI Codex** – 从 `rust-v0.123.0` 版本开始原生支持 MCP 服务器
+- **Cursor** – 通过 MCP 集成
+- **Continue**、**Cline** 等其他兼容 MCP 的工具
+
+### 在codex中的配置：
+
+将以下内容添加到 Codex 的 `mcpServers` 配置文件中：
+
+```json
+{
+  "mcpServers": {
+    "batfish": {
+      "command": "python",
+      "args": ["/path/to/batfish_mcp_server.py"]
+    }
+  }
+}
+```
+
+
+
 ## 可用工具清单
 
 | 分类       | 工具名称                                                     | 功能说明                                                     |

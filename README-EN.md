@@ -10,6 +10,8 @@ Analyze router, switch, and firewall configurations offline — find security vu
 Claude Code ──stdio──> batfish_mcp_server.py ──pybatfish──> Batfish Java (Docker)localhost:9996
 ```
 
+
+
 ## Quick Start
 
 ### 1. Start Batfish backend
@@ -30,6 +32,34 @@ pip install -r requirements.txt
 claude mcp add -s user batfish -- python /path/to/batfish-mcpserver/batfish_mcp_server.py
 ```
 
+
+
+## Compatible AI Assistants
+
+This MCP server works with any client that supports the Model Context Protocol, including:
+
+- **Claude Code** (primary target)
+- **OpenAI Codex** – native support for MCP servers (since `rust-v0.123.0+`)
+- **Cursor** – via MCP integration
+- **Continue**, **Cline**, and other MCP-compatible tools
+
+### Configuration for Codex
+
+Add the following to your Codex `mcpServers` configuration:
+
+```json
+{
+  "mcpServers": {
+    "batfish": {
+      "command": "python",
+      "args": ["/path/to/batfish_mcp_server.py"]
+    }
+  }
+}
+```
+
+After configuration, you can ask Codex: *“Use Batfish to check BGP session mismatches in my network snapshot”*.
+
 ## Tools (22 total)
 
 | Group | Tools | Description |
@@ -41,6 +71,8 @@ claude mcp add -s user batfish -- python /path/to/batfish-mcpserver/batfish_mcp_
 | Security | `batfish_find_unused_structures`, `batfish_find_undefined_references`, `batfish_check_incompatible_bgp_sessions`, `batfish_find_vulnerable_services` | Security audit |
 | Firewall | `batfish_test_filter_permits`, `batfish_find_unreachable_filter_lines`, `batfish_analyze_acl_coverage` | ACL/Filter analysis |
 | Diff | `batfish_diff_configs` | Config change auditing |
+
+
 
 ## Example
 
@@ -54,11 +86,15 @@ Claude Code (via Batfish MCP):
   - Telnet enabled on 2 devices (plaintext risk)
 ```
 
+
+
 ## Requirements
 
 - Python 3.10+
 - Docker (for Batfish Java backend)
 - `pybatfish`, `mcp`, `pandas`, `tabulate`
+
+
 
 ## License
 
